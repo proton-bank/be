@@ -1,5 +1,19 @@
 .env
+.env.*
+
+# Python cache
 __pycache__/
 *.pyc
-.env.*
+
+# Logs
 *.log
+
+# Local SQLite databases (mỗi môi trường 1 file riêng)
+proton_bank.db
+*.db
+
+# Vector DB / embedding data (LanceDB)
+lance_data/
+
+# macOS
+.DS_Store
