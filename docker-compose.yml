@@ -1,0 +1,17 @@
+version: "3.9"
+
+services:
+  api:
+    platform: linux/amd64
+    build: .
+    container_name: proton-banking-api
+    ports:
+      - "8000:8000"
+    environment:
+      # Truyền API key từ host vào container (nếu đặt trong shell env)
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    volumes:
+      # Lưu DB SQLite và LanceDB data ra ngoài container để không mất dữ liệu
+      - ./proton_bank.db:/app/proton_bank.db
+      - ./lance_data:/app/lance_data
+

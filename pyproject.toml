@@ -1,0 +1,31 @@
+[tool.poetry]
+name = "proton-banking"
+version = "0.1.0"
+description = "Proton Digital Banking Platform - Backend"
+authors = ["Proton Team"]
+readme = "docs/DESIGN.md"
+package-mode = false
+
+[tool.poetry.dependencies]
+python = "^3.11"
+fastapi = "^0.115"
+uvicorn = {extras = ["standard"], version = "^0.34"}
+aiosqlite = "^0.20"
+pydantic = "^2.0"
+pydantic-settings = "^2.0"
+openai = "^1.60"
+python-dotenv = "^1.0"
+passlib = {extras = ["bcrypt"], version = "^1.7"}
+bcrypt = "<4.0"
+pyjwt = "^2.10"
+# Pin to 0.20.x: 0.29+ dropped macOS Intel (x86_64) wheels; 0.20 has macosx_10_15_x86_64
+lancedb = ">=0.6,<0.21"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.0"
+pytest-asyncio = "^0.24"
+httpx = "^0.28"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
